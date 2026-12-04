@@ -1,0 +1,36 @@
+<Window x:Class="MKnETchecK.App.Views.CheckerWidget"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:v="clr-namespace:MKnETchecK.App.Views"
+        Title="MKnETchecK" Width="250" Height="104" MinWidth="150" MinHeight="64"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ShowInTaskbar="False" ShowActivated="False" ResizeMode="NoResize"
+        Opacity="{Binding WidgetOpacity}" UseLayoutRounding="True">
+    <Window.ContextMenu>
+        <ContextMenu>
+            <MenuItem Header="Comprobar ahora" Click="OnCheckNow" />
+            <MenuItem x:Name="PauseItem" Header="Desactivar chequeador" Click="OnToggleEnabled" />
+            <Separator />
+            <MenuItem Header="Editar…" Click="OnEdit" />
+            <MenuItem Header="Historial y estadísticas…" Click="OnHistory" />
+            <MenuItem Header="Duplicar" Click="OnDuplicate" />
+            <Separator />
+            <MenuItem Header="Ocultar este recuadro" Click="OnHide" />
+            <MenuItem Header="Abrir MKnETchecK" Click="OnOpenMain" />
+            <MenuItem Header="Eliminar…" Click="OnDelete" />
+        </ContextMenu>
+    </Window.ContextMenu>
+    <Grid MouseLeftButtonDown="OnDrag" Background="Transparent">
+        <v:WidgetCard />
+        <Thumb x:Name="ResizeThumb" Width="16" Height="16" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+               Margin="0,0,3,3" Cursor="SizeNWSE" Opacity="0.35" DragDelta="OnResizeDelta" DragCompleted="OnResizeCompleted">
+            <Thumb.Template>
+                <ControlTemplate TargetType="Thumb">
+                    <Grid Background="Transparent">
+                        <Polygon Points="14,2 14,14 2,14" Fill="{Binding TextBrush}" />
+                    </Grid>
+                </ControlTemplate>
+            </Thumb.Template>
+        </Thumb>
+    </Grid>
+</Window>

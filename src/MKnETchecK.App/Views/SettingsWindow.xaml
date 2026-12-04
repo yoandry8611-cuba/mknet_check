@@ -1,0 +1,75 @@
+<Window x:Class="MKnETchecK.App.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.modernwpf.com/2019"
+        ui:WindowHelper.UseModernWindowStyle="True"
+        Title="Configuración — MKnETchecK" Width="640" Height="760" MinHeight="520"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="18">
+        <Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,12,0">
+                <TextBlock Text="Windows" FontWeight="SemiBold" FontSize="15" />
+                <CheckBox x:Name="StartupBox" Content="Iniciar MKnETchecK automáticamente al iniciar Windows" Margin="0,8,0,0" />
+                <CheckBox x:Name="MinimizedBox" Content="Iniciar minimizada en la bandeja del sistema" Margin="0,2,0,0" />
+                <TextBlock Text="Al cerrar la ventana principal (X):" Margin="0,12,0,4" />
+                <ComboBox x:Name="CloseBox" Width="320" HorizontalAlignment="Left">
+                    <ComboBoxItem Content="Minimizar a la bandeja del sistema (recomendado)" />
+                    <ComboBoxItem Content="Salir de la aplicación" />
+                    <ComboBoxItem Content="Preguntar siempre" />
+                </ComboBox>
+
+                <TextBlock Text="Monitorización" FontWeight="SemiBold" FontSize="15" Margin="0,26,0,0" />
+                <Grid Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="16" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Intervalo predeterminado (segundos)" Margin="0,0,0,4" />
+                        <ComboBox x:Name="IntervalBox" IsEditable="True" HorizontalAlignment="Stretch">
+                            <ComboBoxItem Content="3" /><ComboBoxItem Content="5" /><ComboBoxItem Content="10" />
+                            <ComboBoxItem Content="15" /><ComboBoxItem Content="30" /><ComboBoxItem Content="60" />
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Tiempo de espera predeterminado (ms)" Margin="0,0,0,4" />
+                        <TextBox x:Name="TimeoutBox" MaxLength="6" />
+                    </StackPanel>
+                </Grid>
+                <TextBlock Text="Comprobaciones simultáneas máximas" Margin="0,12,0,4" />
+                <TextBox x:Name="ConcurrencyBox" Width="120" HorizontalAlignment="Left" MaxLength="4" />
+                <TextBlock Text="Limita la carga cuando hay muchos chequeadores. 100 es adecuado para la mayoría de equipos." FontSize="11" Opacity="0.6" Margin="0,3,0,0" />
+
+                <TextBlock Text="Sonidos y avisos" FontWeight="SemiBold" FontSize="15" Margin="0,26,0,0" />
+                <CheckBox x:Name="MuteBox" Content="Silenciar todos los chequeadores" Margin="0,8,0,0" />
+                <CheckBox x:Name="BalloonBox" Content="Mostrar avisos de Windows en los cambios de estado" Margin="0,2,0,0" />
+
+                <TextBlock Text="Recuadros del escritorio" FontWeight="SemiBold" FontSize="15" Margin="0,26,0,0" />
+                <CheckBox x:Name="TopBox" Content="Mantener los recuadros siempre visibles (Always on Top)" Margin="0,8,0,0" />
+                <TextBlock Text="Si lo desactivas, los recuadros se ocultan detrás de otras ventanas." FontSize="11" Opacity="0.6" Margin="28,0,0,0" />
+                <CheckBox x:Name="WidgetsBox" Content="Mostrar los recuadros" Margin="0,6,0,0" />
+                <TextBlock Text="Transparencia predeterminada" Margin="0,12,0,4" />
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="60" /></Grid.ColumnDefinitions>
+                    <Slider x:Name="OpacitySlider" Minimum="30" Maximum="100" />
+                    <TextBlock Grid.Column="1" Text="{Binding Value, ElementName=OpacitySlider, StringFormat={}{0:0} %}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                </Grid>
+
+                <TextBlock Text="Historial" FontWeight="SemiBold" FontSize="15" Margin="0,26,0,0" />
+                <TextBlock Text="Conservar el historial (días)" Margin="0,8,0,4" />
+                <TextBox x:Name="RetentionBox" Width="120" HorizontalAlignment="Left" MaxLength="5" />
+
+                <TextBlock Text="Copia de seguridad" FontWeight="SemiBold" FontSize="15" Margin="0,26,0,0" />
+                <WrapPanel Margin="0,8,0,0">
+                    <Button Content="Exportar configuración…" Click="OnExport" Margin="0,0,8,8" />
+                    <Button Content="Importar configuración…" Click="OnImport" Margin="0,0,8,8" />
+                    <Button Content="Restaurar valores predeterminados" Click="OnRestore" Margin="0,0,8,8" />
+                    <Button Content="Abrir carpeta de datos" Click="OnOpenData" Margin="0,0,8,8" />
+                </WrapPanel>
+                <TextBlock x:Name="AboutText" FontSize="11" Opacity="0.6" Margin="0,18,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button Content="Cancelar" Width="110" Margin="0,0,10,0" IsCancel="True" Click="OnCancel" />
+            <Button Content="Guardar" Width="110" Style="{StaticResource AccentButtonStyle}" IsDefault="True" Click="OnSave" />
+        </StackPanel>
+    </Grid>
+</Window>

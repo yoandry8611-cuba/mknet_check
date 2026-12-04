@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms> <!-- solo para NotifyIcon (bandeja del sistema) -->
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12.0</LangVersion>
+    <AssemblyName>MKnETchecK</AssemblyName>
+    <RootNamespace>MKnETchecK.App</RootNamespace>
+    <ApplicationIcon>Assets\MKnETchecK.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Product>MKnETchecK</Product>
+    <Company>MKnETchecK</Company>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Description>Monitor de dispositivos, puertos y servicios de red</Description>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ModernWpfUI" Version="0.9.6" />
+    <PackageReference Include="SharpVectors.Wpf" Version="1.8.4" />
+    <ProjectReference Include="..\MKnETchecK.Core\MKnETchecK.Core.csproj" />
+    <ProjectReference Include="..\MKnETchecK.Data\MKnETchecK.Data.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\MKnETchecK.ico" />
+    <Resource Include="Assets\logo64.png" />
+    <Resource Include="Assets\logo256.png" />
+    <Resource Include="Assets\icons\*.png" />
+    <Content Include="Assets\sounds\*.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+</Project>

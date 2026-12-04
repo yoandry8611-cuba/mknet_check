@@ -1,0 +1,200 @@
+<Window x:Class="MKnETchecK.App.Views.CheckerEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.modernwpf.com/2019"
+        xmlns:v="clr-namespace:MKnETchecK.App.Views"
+        ui:WindowHelper.UseModernWindowStyle="True"
+        Title="Chequeador" Width="880" Height="740" MinWidth="780" MinHeight="560"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <Grid Margin="18">
+        <Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="290" /></Grid.ColumnDefinitions>
+
+        <TabControl Grid.Row="0" Grid.Column="0" Margin="0,0,16,0">
+            <!-- ===================== GENERAL ===================== -->
+            <TabItem Header="General">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="4,12,12,12">
+                        <TextBlock Text="Nombre" Margin="0,0,0,4" />
+                        <TextBox x:Name="NameBox" TextChanged="OnAnyChanged" MaxLength="60" />
+
+                        <TextBlock Text="Tipo de monitorización" Margin="0,14,0,4" />
+                        <ComboBox x:Name="TypeBox" HorizontalAlignment="Stretch" SelectionChanged="OnTypeChanged">
+                            <ComboBoxItem Content="ICMP Ping" />
+                            <ComboBoxItem Content="TCP — comprobar puerto" />
+                            <ComboBoxItem Content="UDP — comprobar servicio" />
+                            <ComboBoxItem Content="HTTP" />
+                            <ComboBoxItem Content="HTTPS" />
+                        </ComboBox>
+
+                        <StackPanel x:Name="HostPanel">
+                            <TextBlock Text="Dirección IP o dominio" Margin="0,14,0,4" />
+                            <TextBox x:Name="HostBox" TextChanged="OnAnyChanged" />
+                        </StackPanel>
+                        <StackPanel x:Name="PortPanel">
+                            <TextBlock Text="Puerto" Margin="0,14,0,4" />
+                            <TextBox x:Name="PortBox" Width="120" HorizontalAlignment="Left" TextChanged="OnAnyChanged" MaxLength="5" />
+                        </StackPanel>
+
+                        <StackPanel x:Name="UrlPanel">
+                            <TextBlock Text="URL completa" Margin="0,14,0,4" />
+                            <TextBox x:Name="UrlBox" TextChanged="OnAnyChanged" />
+                            <TextBlock Text="Código HTTP esperado" Margin="0,14,0,4" />
+                            <TextBox x:Name="ExpectedBox" Width="200" HorizontalAlignment="Left" ToolTip="200, 200-299, 2xx, 200,301,302 o any" />
+                            <TextBlock Text="Ejemplos: 200 · 200-299 · 2xx · 200,301 · any" FontSize="11" Opacity="0.6" Margin="0,3,0,0" />
+                            <CheckBox x:Name="FollowBox" Content="Seguir redirecciones" Margin="0,10,0,0" />
+                            <StackPanel x:Name="StrictPanel">
+                                <CheckBox x:Name="StrictBox" Content="Validación estricta del certificado SSL/TLS" Margin="0,4,0,0" />
+                                <TextBlock Text="Desactívala para servidores con certificados internos o autofirmados." FontSize="11" Opacity="0.6" Margin="28,0,0,0" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel x:Name="UdpPanel">
+                            <TextBlock Text="Sonda UDP" Margin="0,14,0,4" />
+                            <ComboBox x:Name="UdpProbeBox" HorizontalAlignment="Stretch" SelectionChanged="OnUdpProbeChanged">
+                                <ComboBoxItem Content="Automática (según el puerto: 53 DNS, 123 NTP, 161 SNMP, 3478 STUN)" />
+                                <ComboBoxItem Content="Genérica (datagrama propio)" />
+                                <ComboBoxItem Content="DNS" />
+                                <ComboBoxItem Content="NTP" />
+                                <ComboBoxItem Content="SNMP (v1, comunidad public)" />
+                                <ComboBoxItem Content="STUN" />
+                            </ComboBox>
+                            <StackPanel x:Name="UdpGenericPanel">
+                                <TextBlock Text="Contenido del datagrama en hexadecimal (opcional)" Margin="0,10,0,4" />
+                                <TextBox x:Name="UdpHexBox" ToolTip="Ejemplo: 48 65 6C 6C 6F" />
+                                <CheckBox x:Name="UdpNoReplyBox" Margin="0,10,0,0" Content="Sin respuesta ni «puerto inalcanzable» = abierto|filtrado (ACTIVO)" />
+                            </StackPanel>
+                            <TextBlock TextWrapping="Wrap" FontSize="11" Opacity="0.65" Margin="0,8,0,0"
+                                       Text="UDP no tiene conexión: con una sonda de protocolo (DNS/NTP/SNMP/STUN) se exige una respuesta válida del servicio. En modo genérico, el silencio nunca se interpreta como puerto cerrado; solo un aviso ICMP «puerto inalcanzable» lo marca como cerrado." />
+                        </StackPanel>
+
+                        <Grid Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Tiempo máximo de espera (ms)" Margin="0,0,0,4" />
+                                <TextBox x:Name="TimeoutBox" MaxLength="6" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Fallos para marcar INACTIVO" Margin="0,0,0,4" />
+                                <TextBox x:Name="FailBox" MaxLength="2" ToolTip="Fallos consecutivos antes de pasar de ACTIVO a INACTIVO. 1 = inmediato; 2 evita falsas alarmas por un paquete perdido." />
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock Text="Intervalo de comprobación" Margin="0,14,0,4" />
+                        <StackPanel Orientation="Horizontal">
+                            <ComboBox x:Name="IntervalBox" Width="200" SelectionChanged="OnIntervalChanged">
+                                <ComboBoxItem Content="3 segundos" /><ComboBoxItem Content="5 segundos" /><ComboBoxItem Content="10 segundos" />
+                                <ComboBoxItem Content="15 segundos" /><ComboBoxItem Content="30 segundos" /><ComboBoxItem Content="60 segundos" />
+                                <ComboBoxItem Content="Personalizado…" />
+                            </ComboBox>
+                            <TextBox x:Name="IntervalCustomBox" Width="90" Margin="10,0,0,0" MaxLength="5" Visibility="Collapsed" />
+                            <TextBlock x:Name="IntervalCustomLabel" Text="segundos" VerticalAlignment="Center" Margin="6,0,0,0" Visibility="Collapsed" />
+                        </StackPanel>
+                        <TextBlock Text="El intervalo se cuenta desde que termina cada comprobación; nunca se solapan." FontSize="11" Opacity="0.6" Margin="0,3,0,0" />
+
+                        <CheckBox x:Name="EnabledBox" Content="Chequeador activado" Margin="0,18,0,0" />
+                        <CheckBox x:Name="WidgetBox" Content="Mostrar recuadro flotante en el escritorio" Margin="0,4,0,0" />
+
+                        <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+                            <Button x:Name="TestButton" Content="▶  Probar ahora" Click="OnTest" />
+                            <TextBlock x:Name="TestResult" VerticalAlignment="Center" Margin="14,0,0,0" TextWrapping="Wrap" MaxWidth="360" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ===================== APARIENCIA ===================== -->
+            <TabItem Header="Apariencia">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="4,12,12,12">
+                        <TextBlock Text="Ícono" FontWeight="SemiBold" />
+                        <ItemsControl x:Name="IconList" Margin="0,8,0,0">
+                            <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        </ItemsControl>
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <Button Content="Importar ícono (PNG, ICO, SVG)…" Click="OnImportIcon" />
+                            <CheckBox x:Name="TintBox" Content="Pintar el ícono con el color de ícono" Margin="14,0,0,0" Click="OnAnyChanged" />
+                        </StackPanel>
+
+                        <TextBlock Text="Colores" FontWeight="SemiBold" Margin="0,22,0,6" />
+                        <ItemsControl x:Name="ColorList" />
+                        <CheckBox x:Name="BorderStateBox" Content="El borde toma el color del estado" Margin="0,8,0,0" Click="OnAnyChanged" />
+
+                        <TextBlock Text="Transparencia" FontWeight="SemiBold" Margin="0,22,0,6" />
+                        <CheckBox x:Name="GlobalOpacityBox" Content="Usar la transparencia global" Click="OnOpacityModeChanged" />
+                        <Grid x:Name="OpacityRow" Margin="0,6,0,0">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="60" /></Grid.ColumnDefinitions>
+                            <Slider x:Name="OpacitySlider" Minimum="30" Maximum="100" ValueChanged="OnOpacityChanged" />
+                            <TextBlock Grid.Column="1" Text="{Binding Value, ElementName=OpacitySlider, StringFormat={}{0:0} %}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+
+                        <TextBlock Text="Información visible en el recuadro" FontWeight="SemiBold" Margin="0,22,0,6" />
+                        <CheckBox x:Name="ShowIconBox" Content="Ícono" Click="OnAnyChanged" />
+                        <CheckBox x:Name="ShowTargetBox" Content="Destino (IP:puerto, dominio o URL)" Click="OnAnyChanged" Margin="0,2,0,0" />
+                        <CheckBox x:Name="ShowStateBox" Content="Estado (ACTIVO / INACTIVO…)" Click="OnAnyChanged" Margin="0,2,0,0" />
+                        <CheckBox x:Name="ShowResponseBox" Content="Tiempo de respuesta" Click="OnAnyChanged" Margin="0,2,0,0" />
+                        <CheckBox x:Name="ShowExtraBox" Content="Detalle (pérdida de paquetes, código HTTP, puerto abierto…)" Click="OnAnyChanged" Margin="0,2,0,0" />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ===================== SONIDOS ===================== -->
+            <TabItem Header="Sonidos">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="4,12,12,12">
+                        <CheckBox x:Name="SoundBox" Content="Activar sonidos de este chequeador" />
+                        <TextBlock Text="Solo suenan cuando cambia el estado; no se repiten en cada comprobación." FontSize="11" Opacity="0.6" Margin="28,2,0,0" />
+
+                        <CheckBox x:Name="UpSoundBox" Content="Sonido al pasar de INACTIVO a ACTIVO" Margin="0,18,0,6" />
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                            <TextBox x:Name="UpPathBox" IsReadOnly="True" />
+                            <Button Grid.Column="1" Content="Examinar…" Margin="8,0,0,0" Click="OnBrowseUp" />
+                            <Button Grid.Column="2" Content="Predeterminado" Margin="8,0,0,0" Click="OnDefaultUp" />
+                            <Button Grid.Column="3" Content="▶" Margin="8,0,0,0" Click="OnPreviewUp" ToolTip="Vista previa" />
+                        </Grid>
+
+                        <CheckBox x:Name="DownSoundBox" Content="Sonido al pasar de ACTIVO a INACTIVO" Margin="0,18,0,6" />
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                            <TextBox x:Name="DownPathBox" IsReadOnly="True" />
+                            <Button Grid.Column="1" Content="Examinar…" Margin="8,0,0,0" Click="OnBrowseDown" />
+                            <Button Grid.Column="2" Content="Predeterminado" Margin="8,0,0,0" Click="OnDefaultDown" />
+                            <Button Grid.Column="3" Content="▶" Margin="8,0,0,0" Click="OnPreviewDown" ToolTip="Vista previa" />
+                        </Grid>
+                        <TextBlock Text="Formatos: WAV, MP3, WMA, AAC, M4A, OGG (si Windows tiene el códec)." FontSize="11" Opacity="0.6" Margin="0,6,0,0" />
+
+                        <TextBlock Text="Volumen" Margin="0,18,0,4" />
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="60" /></Grid.ColumnDefinitions>
+                            <Slider x:Name="VolumeSlider" Minimum="0" Maximum="100" />
+                            <TextBlock Grid.Column="1" Text="{Binding Value, ElementName=VolumeSlider, StringFormat={}{0:0} %}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+
+                        <CheckBox x:Name="NotifyBox" Content="Mostrar aviso de Windows al cambiar de estado" Margin="0,18,0,0" />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <!-- ===================== VISTA PREVIA ===================== -->
+        <StackPanel Grid.Row="0" Grid.Column="1">
+            <TextBlock Text="Vista previa" FontWeight="SemiBold" Margin="0,8,0,8" />
+            <Border Background="#FF2B2B30" CornerRadius="10" Padding="22">
+                <v:WidgetCard x:Name="Preview" Height="92" />
+            </Border>
+            <TextBlock Text="Estado simulado" Opacity="0.7" Margin="0,14,0,6" />
+            <WrapPanel>
+                <Button Content="Activo" Margin="0,0,6,6" Click="OnPreviewActive" />
+                <Button Content="Inactivo" Margin="0,0,6,6" Click="OnPreviewInactive" />
+                <Button Content="Comprobando" Margin="0,0,6,6" Click="OnPreviewChecking" />
+                <Button Content="Pausado" Margin="0,0,6,6" Click="OnPreviewPaused" />
+            </WrapPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button Content="Cancelar" Width="110" Margin="0,0,10,0" IsCancel="True" Click="OnCancel" />
+            <Button Content="Guardar" Width="110" Style="{StaticResource AccentButtonStyle}" IsDefault="True" Click="OnSave" />
+        </StackPanel>
+    </Grid>
+</Window>
