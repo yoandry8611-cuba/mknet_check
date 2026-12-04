@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Prueba la capa de datos REAL (DataStore/HistoryRecorder) contra SQLite nativo.
+       En Linux usa un adaptador mínimo (SqliteShim.cs) con la misma API que Microsoft.Data.Sqlite.
+       En Windows/CI se compila contra el paquete NuGet oficial. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>12.0</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\src\MKnETchecK.Data\*.cs" />
+    <ProjectReference Include="..\..\src\MKnETchecK.Core\MKnETchecK.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UseSqliteShim)' != 'true'">
+    <Compile Remove="SqliteShim.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UseSqliteShim)' != 'true'">
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.10" />
+  </ItemGroup>
+</Project>
